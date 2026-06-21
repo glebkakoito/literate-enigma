@@ -1,0 +1,361 @@
+Этот HTML-код превращает ваш объёмный текстовый материал в структурированную, визуально приятную и удобную для чтения веб-страницу. Он организован в виде карточек с вопросами и ответами, сгруппированных по блокам, что облегчает навигацию и запоминание.
+```html
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Психология ФК: Полный гид по экзамену</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+            background: linear-gradient(145deg, #f6f9fc 0%, #edf2f7 100%);
+            color: #1a202c;
+            padding: 2rem 1rem;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.85);
+            backdrop-filter: blur(2px);
+            border-radius: 48px;
+            padding: 2.5rem 2rem;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);
+            border: 1px solid rgba(255,255,255,0.6);
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #0b3b5c, #2b6c8f);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .subhead {
+            font-size: 1.1rem;
+            color: #2d4b65;
+            border-left: 6px solid #3b8fc2;
+            padding-left: 1.2rem;
+            background: rgba(59, 143, 194, 0.06);
+            border-radius: 0 16px 16px 0;
+            margin-bottom: 2.5rem;
+            font-weight: 400;
+            line-height: 1.5;
+        }
+
+        .block-badge {
+            display: inline-block;
+            background: #1e4b66;
+            color: white;
+            font-weight: 600;
+            font-size: 0.8rem;
+            padding: 0.25rem 1rem;
+            border-radius: 30px;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            margin-bottom: 0.75rem;
+        }
+
+        .block-title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 2rem 0 1rem 0;
+            color: #0b2b3b;
+            border-bottom: 4px solid #a0c6e0;
+            padding-bottom: 0.4rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .block-title:first-of-type {
+            margin-top: 0.5rem;
+        }
+
+        .card-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin: 1.8rem 0;
+        }
+
+        .card {
+            background: white;
+            border-radius: 28px;
+            padding: 1.5rem 1.8rem;
+            box-shadow: 0 8px 20px -6px rgba(0, 20, 40, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transition: all 0.2s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 16px 30px -8px rgba(18, 67, 112, 0.12);
+            border-color: #b8d8f0;
+            transform: translateY(-2px);
+        }
+
+        .q-number {
+            display: inline-block;
+            font-weight: 700;
+            color: #206a8f;
+            background: #dceefb;
+            padding: 0.1rem 0.8rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            letter-spacing: 0.2px;
+            margin-right: 10px;
+        }
+
+        .q-text {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #0c3347;
+            margin-bottom: 0.8rem;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: baseline;
+        }
+
+        .a-text {
+            color: #1f3f54;
+            padding-left: 0.6rem;
+            border-left: 3px solid #8bb9d6;
+            padding-left: 1rem;
+            margin-top: 0.2rem;
+        }
+
+        .a-text p {
+            margin-bottom: 0.6rem;
+        }
+
+        .a-text ul, .a-text ol {
+            padding-left: 1.8rem;
+            margin: 0.6rem 0;
+        }
+
+        .a-text li {
+            margin-bottom: 0.3rem;
+        }
+
+        .example-box {
+            background: #f0f7fc;
+            border-radius: 16px;
+            padding: 0.8rem 1.4rem;
+            margin: 1rem 0 0.4rem 0;
+            border-left: 6px solid #3b8fc2;
+            font-size: 0.98rem;
+        }
+
+        .example-box strong {
+            color: #104a69;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #e2eef9;
+            color: #135d83;
+            border-radius: 30px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            padding: 0.2rem 0.9rem;
+            margin-right: 8px;
+            margin-bottom: 6px;
+            letter-spacing: 0.2px;
+            text-transform: uppercase;
+        }
+
+        .flex-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            margin: 8px 0 4px 0;
+        }
+
+        hr {
+            border: none;
+            height: 1px;
+            background: linear-gradient(to right, #cbdde9, transparent);
+            margin: 2rem 0 1rem 0;
+        }
+
+        .footer-note {
+            background: #e0edf7;
+            border-radius: 40px;
+            padding: 1rem 2rem;
+            margin-top: 2.5rem;
+            font-size: 0.95rem;
+            color: #12415c;
+            border: 1px solid #bfd7e8;
+            text-align: center;
+        }
+
+        @media (max-width: 700px) {
+            .container {
+                padding: 1.5rem 1rem;
+                border-radius: 28px;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+            .block-title {
+                font-size: 1.5rem;
+            }
+            .q-text {
+                font-size: 1rem;
+            }
+            .card {
+                padding: 1.2rem 1rem;
+            }
+        }
+
+        @media print {
+            body { background: white; padding: 0.3in; }
+            .container { box-shadow: none; border: 1px solid #ccc; }
+            .card:hover { transform: none; }
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <h1>🧠 Психология ФК</h1>
+    <div class="subhead">
+        Полный разбор 87 экзаменационных вопросов · Структурировано, с практическими примерами
+    </div>
+
+    <!-- БЛОК 1 -->
+    <div class="block-title"><span class="block-badge">Блок 1</span> Основы &amp; личность учителя</div>
+    <div class="card-grid">
+        <div class="card"><div class="q-text"><span class="q-number">1</span> Объект, предмет и междисциплинарные связи</div><div class="a-text"><p><strong>Объект</strong> – человек в сфере ФК и спорта. <strong>Предмет</strong> – психологические закономерности, механизмы психики в условиях занятий. Связи: общая психология, педагогика, физиология, социология, медицина.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">2</span> История развития психологии ФК</div><div class="a-text"><p>Заложено П.Ф. Лесгафтом. Первая докторская диссертация в СССР – <strong>А.Ц. Пуни</strong> (1952). Вклад А.П. Рудика. В 1920-е оформляется как самостоятельная отрасль.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">3</span> Методы исследования</div><div class="a-text"><p><strong>Организационные</strong> (сравнительный, лонгитюдный), <strong>эмпирические</strong> (наблюдение, беседа, опрос, эксперимент, тестирование), обработка данных, интерпретационные.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">4</span> Психологические особенности деятельности в ФК</div><div class="a-text"><p>Высокая двигательная активность, быстрое принятие решений, эмоциональная нагрузка. Уроки развивают внимание, память, мышление, волю, общение.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">5</span> Общие стили деятельности педагога</div><div class="a-text"><p><strong>Авторитарный</strong> – жёсткий контроль. <strong>Демократический</strong> – сотрудничество, учёт мнения. <strong>Либеральный</strong> – минимальное вмешательство.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">6</span> Стили в теоретической деятельности</div><div class="a-text"><p>Авторитарный – категоричное изложение. Демократический – диалог, проблемный поиск. Либеральный – поверхностная подача.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">7</span> Индивидуальный стиль учителя ФК</div><div class="a-text"><p>Устойчивая система способов с учётом личных особенностей. Обусловлен темпераментом, опытом, способностями, контингентом учеников.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">8</span> Формы взаимоотношений учитель–ученики</div><div class="a-text"><p>Сотрудничество (эффективно), опека (инфантильность), подавление (протест, конфликты). Зависят от стиля и личных качеств.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">9</span> Условия и мотивы деятельности учителя</div><div class="a-text"><p><strong>Условия</strong>: физическая нагрузка, шум, погода. <strong>Мотивы</strong>: передача опыта, любовь к спорту, самореализация, материальное вознаграждение.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">10</span> Функции учителя ФК</div><div class="a-text"><p>Образовательная, воспитательная, развивающая, оздоровительная, организаторская, социально-адаптационная.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">11</span> Авторитет учителя и его слагаемые</div><div class="a-text"><p>Компетентность, справедливость, такт, уважение, физическая форма, честность, обаяние. Основан на доверии.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">12</span> Псевдоавторитеты (А.С. Макаренко)</div><div class="a-text"><p>Подавления, педантизма, резонерства, доброты, чванства. Разрушают доверие, делают воспитание неэффективным.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">13</span> Экспрессивные, дидактические, мажорные способности</div><div class="a-text"><p><strong>Экспрессивные</strong> – яркая речь и мимика. <strong>Дидактические</strong> – доступное объяснение. <strong>Мажорные</strong> – создание бодрой атмосферы.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">14</span> Организаторские, научно-педагогические, психомоторные</div><div class="a-text"><p><strong>Организаторские</strong> – управление группой. <strong>Научно-педагогические</strong> – анализ, исследование. <strong>Психомоторные</strong> – точный показ, координация.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">15</span> Перцептивные, гностические, концентрация внимания</div><div class="a-text"><p><strong>Перцептивные</strong> – чувствовать состояние учеников. <strong>Гностические</strong> – анализировать ошибки. Концентрация и распределение внимания – видеть всех.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">16</span> Педагогический такт</div><div class="a-text"><p>Чувство меры, уважение, требовательность. Нарушения: грубость, насмешки. Обеспечивает доверие и эффективность.</p></div></div>
+    </div>
+
+    <!-- БЛОК 2 -->
+    <div class="block-title"><span class="block-badge">Блок 2</span> Психология ученика &amp; обучение</div>
+    <div class="card-grid">
+        <div class="card"><div class="q-text"><span class="q-number">17</span> Субъектность ученика на уроке</div><div class="a-text"><p>Проявляется в инициативе, самостоятельности. Подходы: выбор упражнений, проблемное обучение, работа в группах, самооценка.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">18</span> Учёт темперамента</div><div class="a-text"><p><strong>Холерик</strong> – сдерживающие упражнения. <strong>Сангвиник</strong> – разнообразие. <strong>Флегматик</strong> – время на освоение. <strong>Меланхолик</strong> – поддержка, ситуации успеха.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">19</span> Эмоциональная сфера и возраст</div><div class="a-text"><p>Младшие – яркие эмоции. Подростки – нестабильность. Старшие – осознанность. Средства: игры, эстафеты, музыка, упражнения на доверие.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">20</span> Развитие волевых качеств</div><div class="a-text"><p>Через преодоление трудностей. Целеустремлённость (бег), настойчивость (повторения), смелость (прыжки), самообладание (игры).</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">21</span> Самооценка обучающегося</div><div class="a-text"><p>Формируется через оценки окружающих. У младших – завышена, у подростков – нестабильна, у старших – более адекватна.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">22</span> Мотивационная сфера</div><div class="a-text"><p>Внутренние (интерес, здоровье) и внешние (оценка, похвала). Младшие – игра, подростки – самоутверждение, старшие – здоровье и профессия.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">23</span> Методы изучения личности</div><div class="a-text"><p>Наблюдение, беседа, анкетирование, анализ продуктов деятельности (физическая подготовленность, дневники).</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">24</span> Факторы активизации на уроке</div><div class="a-text"><p>Новизна, эмоциональность учителя, соревнование, игра, проблемные задачи, ситуации успеха, учёт интересов.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">25</span> Способы активизации</div><div class="a-text"><p>Игровой и соревновательный методы, круговая тренировка, творческие задания, взаимообучение, музыка, право выбора.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">26</span> Внимание на уроках ФК</div><div class="a-text"><p>Неустойчивость требует смены заданий. Развитие через концентрацию (равновесие), переключение (игры), распределение (игровые виды).</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">27</span> Восприятие на уроках ФК</div><div class="a-text"><p>Развивается восприятие пространства, времени, движения («чувство мяча», «чувство воды»). Упражнения на точность, дифференцировку.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">28</span> Мышление и воображение</div><div class="a-text"><p>Наглядно-действенное мышление – тактические задачи. Воображение – творческие задания, идеомоторная тренировка.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">29</span> Память и идеомоторная тренировка</div><div class="a-text"><p><strong>Двигательная память</strong> – основа обучения. <strong>Идеомоторная тренировка</strong> – мысленное повторение для улучшения техники.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">30</span> Факторы запоминания</div><div class="a-text"><p>Осмысленность, эмоциональная значимость, установка, количество повторений, активность обучающегося.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">31</span> Этапы условных рефлексов (Павлов)</div><div class="a-text"><p><strong>Генерализация</strong> – скованность. <strong>Концентрация</strong> – точность. <strong>Автоматизация</strong> – свободное выполнение. Учёт на каждом этапе.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">32</span> Теория Гальперина</div><div class="a-text"><p>Этапы: ориентировочный → материальный → внешняя речь → внутренняя речь → автоматизация. <strong>Интериоризация</strong> – переход вовнутрь, <strong>экстериоризация</strong> – наружу.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">33</span> Предпосылки к обучению двигательным действиям</div><div class="a-text"><p>Физические (сила, гибкость), физиологические (здоровый аппарат), психологические (мотивация, внимание, опыт).</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">34</span> Психологическая характеристика методов</div><div class="a-text"><p><strong>Словесные</strong> – активизируют речь. <strong>Наглядные</strong> – образы. <strong>Практические</strong> – освоение через ощущения, игровой и соревновательный методы.</p></div></div>
+    </div>
+
+    <!-- БЛОК 3: ГРУППА, КОМАНДА, КЛИМАТ -->
+    <div class="block-title"><span class="block-badge">Блок 3</span> Группа, команда, климат</div>
+    <div class="card-grid">
+        <div class="card"><div class="q-text"><span class="q-number">35</span> Группа, команда, коллектив</div><div class="a-text"><p><strong>Группа</strong> – объединение. <strong>Команда</strong> – общая цель. <strong>Коллектив</strong> – высшая стадия с взаимопомощью. Формы: дружба, соперничество, конфликт.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">36</span> Лидерство в спортивной группе</div><div class="a-text"><p>Лидер – влияние на группу. Типы: формальный/неформальный, деловой/эмоциональный. Стили: авторитарный, демократический, либеральный.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">37</span> Психологический климат</div><div class="a-text"><p>Эмоциональная атмосфера. Факторы: стиль руководства, совместимость, общие цели. Методы исследования: социометрия, наблюдение, опросники.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">38</span> Психологическая совместимость</div><div class="a-text"><p>Способность эффективно взаимодействовать. Уровни: психофизиологический, психологический, социально-психологический.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">39</span> Функции общения в спорте</div><div class="a-text"><p>Информационная, регулятивная, перцептивная, экспрессивная, социализирующая.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">40</span> Особенности и средства общения</div><div class="a-text"><p>Эмоциональность, краткость. <strong>Вербальные</strong> – команды, подбадривание. <strong>Невербальные</strong> – жесты, взгляды, позы.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">41</span> Принципы и классификация общения</div><div class="a-text"><p>Принципы: уважения, активности, обратной связи. По направленности: вертикаль (тренер-спортсмен) и горизонталь (спортсмен-спортсмен).</p></div></div>
+    </div>
+
+    <!-- БЛОК 4: СОРЕВНОВАНИЯ, СТРЕСС, РЕГУЛЯЦИЯ -->
+    <div class="block-title"><span class="block-badge">Блок 4</span> Соревнования, стресс, регуляция</div>
+    <div class="card-grid">
+        <div class="card"><div class="q-text"><span class="q-number">42</span> Тренировка vs соревнование. Роль стресса</div><div class="a-text"><p>Тренировка – стабильность, соревнование – экстрим. Стресс мобилизует (эустресс) или разрушает (дистресс).</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">43</span> Психическое перенапряжение</div><div class="a-text"><p>Стадии: нервозность → прочная стеничность (агрессия) → астеничность (апатия, ошибки).</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">44</span> Стресс и предстартовое возбуждение</div><div class="a-text"><p>Факторы: значимость старта, уровень притязаний, сила соперника, ожидания.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">45</span> Стартовые состояния</div><div class="a-text"><p><strong>Боевая готовность</strong> – оптимальное. <strong>Лихорадка</strong> – перевозбуждение. <strong>Апатия</strong> – торможение, безразличие.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">46</span> Способы психической регуляции</div><div class="a-text"><p>Дыхательные упражнения, самомассаж, аутогенная тренировка, идеомоторная тренировка, отвлечение, самоприказ.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">47</span> Общая и специальная подготовка</div><div class="a-text"><p><strong>Общая</strong> – устойчивость, воля. <strong>Специальная</strong> – настройка на конкретный старт, изучение соперников.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">48</span> Психологические особенности отбора</div><div class="a-text"><p>Многоэтапный процесс: диагностика свойств личности, темперамента, мотивации, способностей.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">49</span> Психодиагностика в спорте</div><div class="a-text"><p>Оценка состояний, свойств, мотивации. Методы: наблюдение, беседа, опросники, проективные тесты, аппаратура.</p></div></div>
+    </div>
+
+    <!-- БЛОК 5: ПРАКТИЧЕСКИЕ РЕКОМЕНДАЦИИ И ЗАДАНИЯ -->
+    <div class="block-title"><span class="block-badge">Блок 5</span> Практика &amp; рекомендации</div>
+    <div class="card-grid">
+        <div class="card"><div class="q-text"><span class="q-number">50</span> Психологический анализ урока</div><div class="a-text"><p>Направления: активность, эмоциональное состояние, реакция на успех/неудачу, взаимоотношения, осознание действий.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">51</span> Воспитательная функция урока</div><div class="a-text"><p>Воля (преодоление), нравственность (честность, помощь), эстетика, труд (уборка инвентаря).</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">52</span> Психология личности занимающегося</div><div class="a-text"><p>Темперамент, характер, мотивация, самооценка. Индивидуализация заданий, выбор подхода в общении.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">53</span> Возрастные проявления воли</div><div class="a-text"><p>Младшие – настойчивость (повторения). Подростки – смелость (снаряды). Старшие – самообладание (бег, стрельба).</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">54</span> Словесные и наглядные методы</div><div class="a-text"><p>Речь образная, лаконичная. Показ эталонный, сочетать со словом. Использовать схемы, видео.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">55</span> Роль представлений в обучении</div><div class="a-text"><p>От общего зрительного образа к уточнённому двигательному. Идеомоторная тренировка – ключ.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">56</span> Младшие школьники</div><div class="a-text"><p>Игровая мотивация, конкретность мышления, быстрая утомляемость. Рекомендации: игры, образные объяснения, частая смена упражнений.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">57</span> Средние школьники (подростки)</div><div class="a-text"><p>Самоутверждение, критичность, тревожность. Уважать мнение, давать проявить себя, быть тактичным.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">58</span> Старшие школьники</div><div class="a-text"><p>Профессиональная направленность, осознанный интерес. Тренажёры, выбор, связь с будущей профессией.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">59</span> Признаки темперамента и нравственных черт</div><div class="a-text"><p>Холерик – быстр, вспыльчив. Сангвиник – подвижен. Флегматик – медлителен. Меланхолик – тревожен. Нравственные: честность, коллективизм, смелость.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">60</span> Примеры нравственных черт</div><div class="a-text"><div class="example-box"><strong>Честность:</strong> не жульничает в эстафете. <strong>Коллективизм:</strong> помогает товарищу. <strong>Смелость:</strong> решается на сложный прыжок.</div></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">61</span> Упражнения для развития внимания</div><div class="a-text"><p>Ходьба по скамейке с предметом, «Класс, смирно!», ведение мяча + ловля другого.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">62</span> Регуляция «Лихорадки»</div><div class="a-text"><p>Успокаивающий массаж, дыхание с удлинённым выдохом, переключение на сине-зелёные тона, лёгкая разминка.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">63</span> Формирование благоприятного климата</div><div class="a-text"><p>Демократический стиль, общие цели, традиции, решение конфликтов, поощрение взаимопомощи.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">64</span> Регуляция «Безразличия»</div><div class="a-text"><p>Тонизирующий массаж, дыхание с коротким вдохом, интенсивная разминка, бодрая музыка, самоприказ.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">65</span> Снижение психологической нагрузки</div><div class="a-text"><p>Дыхательные упражнения, стретчинг, переключение на юмор, визуализация, лёгкий бег.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">66</span> Развитие волевых качеств</div><div class="a-text"><p>Смелость (прыжки), решительность (старт), настойчивость (повторения, бег), самообладание (игры). Постепенное усложнение.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">67</span> Примеры общения на площадке</div><div class="a-text"><div class="example-box"><strong>Вербальные:</strong> «Мой!», «Сзади!», «Подстрахуй!». <strong>Невербальные:</strong> поднятая рука (пас), взгляд, хлопок по мячу.</div></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">68</span> Развитие ощущений и восприятий</div><div class="a-text"><p>Упражнения с закрытыми глазами, метание на точность, кувырки, передачи в парах, бег на заданное время.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">69</span> Развитие мышления и воображения</div><div class="a-text"><p>Тактические задачи («как обвести?»), анализ ошибок, творческие задания (придумать комбинацию), идеомоторная тренировка.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">70</span> Развитие чувств школьников</div><div class="a-text"><p>Товарищества (эстафеты), ответственности (судейство), гордости (преодоление), эстетические (музыка), уверенности (ситуации успеха).</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">71</span> Задания для освобождённых</div><div class="a-text"><p>Судейство, помощь в организации, карточки с теорией, наблюдение за товарищами, лёгкие упражнения по самочувствию.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">72</span> Интерес с учётом возраста и пола</div><div class="a-text"><p>Младшие – игры. Девочки – ритмика, гибкость. Мальчики – сила, игры. Старшие – тренажёры, специализация.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">73</span> Положительный эмоциональный фон</div><div class="a-text"><p>Музыка, игровая форма, поощрение, шутка, нестандартное построение, ситуации успеха. Не переигрывать.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">74</span> Признаки волевых черт</div><div class="a-text"><div class="example-box"><strong>Целеустремлённость:</strong> старается до конца. <strong>Настойчивость:</strong> повторяет до результата. <strong>Решительность:</strong> без колебаний.</div></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">75</span> Комплексное применение методов</div><div class="a-text"><p>Начало: слово + показ. Разучивание: практика + обратная связь. Закрепление: вариативность + соревнование.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">76</span> Психолого-педагогический анализ урока</div><div class="a-text"><p>Цели, атмосфера, учёт индивидуальных особенностей, стиль общения, активность, воспитательный эффект, рефлексия.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">77</span> Выявление особенностей занимающихся</div><div class="a-text"><p>Физические (координация, сила), психологические (отношение, настойчивость), социальные (общительность, лидерство).</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">78</span> Психодиагностические методики</div><div class="a-text"><p>Наблюдение, САН, шкала Спилбергера, опросник Кеттелла, социометрия, проективные тесты.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">79</span> Ориентиры на уроке</div><div class="a-text"><p><strong>Зрительные:</strong> мишени, конусы. <strong>Звуковые:</strong> хлопок, свисток. <strong>Тактильные:</strong> касание для коррекции.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">80</span> Контроль деятельности обучающихся</div><div class="a-text"><p>Не унижать, сравнивать с прошлыми достижениями, использовать само- и взаимооценку, давать обратную связь.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">81</span> Проблемный метод (прыжок в длину)</div><div class="a-text"><p>Ученики ищут, как прыгнуть дальше. Учитель наводит вопросами. Проверка гипотез, общий вывод.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">82</span> Организаторские и конструктивные способности</div><div class="a-text"><p>Планирование, быстрая перестройка, изучение опыта. Проектирование уроков, анализ, нестандартные сценарии.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">83</span> Дидактические, психомоторные, гностические</div><div class="a-text"><p>Чёткая речь, безупречный показ, поддержка формы, анализ ошибок, самообразование.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">84</span> Коррекция самооценки</div><div class="a-text"><p><strong>Заниженная:</strong> посильные задания + похвала. <strong>Завышенная:</strong> объективные трудности, указание на недостатки.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">85</span> Общение с родителями</div><div class="a-text"><p>Цели: информирование, здоровый образ жизни. Мероприятия: собрания, беседы. Требования: тактичность, уважение.</p></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">86</span> Воспитание через педагогические ситуации</div><div class="a-text"><div class="example-box"><strong>Взаимопомощь:</strong> сильный помогает слабому. <strong>Ответственность:</strong> судейство. <strong>Коллективизм:</strong> анализ ошибок командой.</div></div></div>
+        <div class="card"><div class="q-text"><span class="q-number">87</span> Профилактика эмоционального выгорания</div><div class="a-text"><p>Повышение квалификации, релаксация, хобби, планирование времени, делегирование, поддержка коллег.</p></div></div>
+    </div>
+
+    <hr>
+    <div class="footer-note">
+        ⚡ 87 вопросов · структурировано по блокам · готово к экзамену
+    </div>
+
+</div>
+</body>
+</html>
